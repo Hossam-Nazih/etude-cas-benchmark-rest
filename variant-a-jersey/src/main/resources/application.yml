@@ -1,0 +1,24 @@
+server:
+  port: 8101
+  tomcat:
+    accept-count: 1000
+    max-connections: 10000
+    max-keep-alive-requests: -1
+spring:
+  application:
+    name: variant-a
+  datasource:
+    url: jdbc:postgresql://localhost:5440/bench
+    username: postgres
+    password: bench
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+  jersey:
+    application-path: /
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
